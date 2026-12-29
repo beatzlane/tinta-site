@@ -53,19 +53,12 @@
   .facts li::before { content:""; display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--green); margin-right:9px; vertical-align:middle; }
 
   .phone { width:min(320px,100%); margin:0 auto; background:#1d1514; border-radius:46px; padding:11px; box-shadow:0 40px 80px -30px rgba(48,34,33,.45); }
-  .screen { background:var(--paper); border-radius:36px; overflow:hidden; padding:20px 18px 22px; }
-  .screen .top { display:flex; justify-content:space-between; align-items:baseline; }
-  .screen .top b { font-family:var(--display); font-weight:400; font-size:24px; }
-  .screen .top span { font-size:12px; color:var(--muted); }
-  .photo { margin-top:14px; border-radius:22px; overflow:hidden; background:linear-gradient(#efe6da,#e4d7c6); }
-  .photo svg { display:block; width:100%; height:auto; }
-  #garment { transition:fill .35s ease; }
-  .now { margin-top:14px; font-size:13px; color:var(--muted); }
-  .now strong { color:var(--ink); font-weight:600; }
-  .swatches { margin-top:10px; display:flex; gap:9px; }
-  .sw { flex:1; aspect-ratio:1; border-radius:50%; border:1px solid rgba(48,34,33,.12); cursor:pointer; padding:0; outline-offset:3px; }
-  .sw.on { outline:2px solid var(--ink); }
-  .hint { text-align:center; margin-top:16px; font-size:14px; color:var(--muted); }
+  .screen { background:var(--paper); border-radius:36px; overflow:hidden; }
+  .screen img { display:block; width:100%; height:auto; aspect-ratio:1179/2556; }
+  .views { margin:18px auto 0; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+  .view { font:inherit; font-size:14px; padding:8px 16px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
+  .view.on { background:var(--primary); border-color:var(--primary); color:#fff; }
+  .hint { text-align:center; margin-top:14px; font-size:14px; color:var(--muted); }
   @media (max-width:860px) { .hero .wrap { grid-template-columns:1fr; } .hero { padding-top:48px; } }
 
   .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; counter-reset:s; }
@@ -75,7 +68,9 @@
 
   .alt { background:var(--light); }
   .features { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
-  .feature { background:var(--paper); border-radius:22px; padding:30px; border:1px solid var(--line); }
+  .feature { background:var(--paper); border-radius:22px; padding:30px; border:1px solid var(--line); display:grid; grid-template-columns:1fr 180px; gap:24px; align-items:center; }
+  .feature img { display:block; width:100%; height:auto; aspect-ratio:420/730; border-radius:18px; border:1px solid var(--line); }
+  @media (max-width:520px) { .feature { grid-template-columns:1fr; } .feature img { max-width:240px; margin:0 auto; } }
   .feature .dots { display:flex; margin-bottom:20px; }
   .feature .dots span { width:34px; height:34px; border-radius:50%; border:3px solid var(--paper); margin-right:-10px; }
   .feature ul { margin:14px 0 0; padding-left:20px; color:var(--muted); }
@@ -123,7 +118,7 @@
 
   @media (max-width:860px) { section { padding:64px 0; } .steps,.features,.seasons,.plans,.privacy .cols { grid-template-columns:1fr; } }
   @media (min-width:600px) and (max-width:860px) { .seasons { grid-template-columns:1fr 1fr; } }
-  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } #garment { transition:none; } }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 </style>
 </head>
 <body>
@@ -169,22 +164,17 @@
     <div>
       <div class="phone">
         <div class="screen">
-          <div class="top"><b>Face</b><span>Deep Autumn</span></div>
-          <div class="photo">
-            <svg viewBox="0 0 300 330" role="img" aria-label="Illustration of a person whose top changes color">
-              <path d="M96 118c-10-58 22-92 56-92s66 30 54 92c-6 30-10 60-4 92H100c6-32 2-62-4-92z" fill="#4a2f26"/>
-              <path d="M132 176h36v44h-36z" fill="#c99a78"/>
-              <ellipse cx="150" cy="128" rx="44" ry="56" fill="#d9ab88"/>
-              <path d="M106 112c6-40 30-56 46-56s40 14 44 56c-18-6-30-20-38-36-10 18-28 30-52 36z" fill="#4a2f26"/>
-              <path d="M138 158q12 8 24 0" stroke="#a85646" stroke-width="5" fill="none" stroke-linecap="round"/>
-              <path id="garment" d="M132 208c-40 8-78 24-92 60l-10 62h240l-10-62c-14-36-52-52-92-60-6 14-30 14-36 0z" fill="#cc704c"/>
-            </svg>
-          </div>
-          <p class="now">Near your face: <strong id="shade">Clay</strong></p>
-          <div class="swatches"><button type="button" class="sw on" style="background:#cc704c" data-hex="#cc704c" data-name="Clay" aria-label="Try Clay" aria-pressed="true"></button><button type="button" class="sw" style="background:#dda947" data-hex="#dda947" data-name="Honey" aria-label="Try Honey" aria-pressed="false"></button><button type="button" class="sw" style="background:#334c32" data-hex="#334c32" data-name="Pine" aria-label="Try Pine" aria-pressed="false"></button><button type="button" class="sw" style="background:#186774" data-hex="#186774" data-name="Peacock" aria-label="Try Peacock" aria-pressed="false"></button><button type="button" class="sw" style="background:#883f54" data-hex="#883f54" data-name="Mulberry" aria-label="Try Mulberry" aria-pressed="false"></button><button type="button" class="sw" style="background:#f8e9cc" data-hex="#f8e9cc" data-name="Ivory" aria-label="Try Ivory" aria-pressed="false"></button></div>
+          <img id="screen" src="img/screen-colors.jpg" width="640" height="1387" alt="Tinta's Face screen: a woman's photo with her sweater recolored to Spruce, a shade from her Deep Winter palette">
         </div>
       </div>
-      <p class="hint">Tap a color to try it. In the app, this is your own photo.</p>
+      <div class="views" role="group" aria-label="Screens from the app">
+        <button type="button" class="view" data-img="season" data-alt="Tinta's season screen: a face photo ringed by palette colors, with the result Deep Winter" aria-pressed="false">Season</button>
+        <button type="button" class="view on" data-img="colors" data-alt="Tinta's Face screen: a woman's photo with her sweater recolored to Spruce, a shade from her Deep Winter palette" aria-pressed="true">Colors</button>
+        <button type="button" class="view" data-img="hair" data-alt="Tinta's Face screen with the woman's hair recolored to Black" aria-pressed="false">Hair</button>
+        <button type="button" class="view" data-img="lips" data-alt="Tinta's Face screen with the woman's lips recolored to Wine" aria-pressed="false">Lips</button>
+        <button type="button" class="view" data-img="outfit" data-alt="Tinta's Outfit screen: a full-length photo with the top recolored red and the trousers pink" aria-pressed="false">Outfit</button>
+      </div>
+      <p class="hint">Real screens from the app. In the app, this is your own photo.</p>
     </div>
   </div>
 </section>
@@ -208,28 +198,40 @@
     <div class="head">
       <p class="eyebrow">Features</p>
       <h2>Everything works on your own photos</h2>
-      <p>No mannequins and no models. Tinta finds your hair, face and clothes in your photo and recolors only the part you choose.</p>
+      <p>No mannequins and no stock models. Tinta finds your hair, face and clothes in your photo and recolors only the part you choose.</p>
     </div>
     <div class="features">
       <div class="feature">
-        <div class="dots" aria-hidden="true"><span style="background:#cc704c"></span><span style="background:#dda947"></span><span style="background:#186774"></span><span style="background:#883f54"></span></div>
-        <h3>Colors near your face</h3>
-        <ul><li>Put any palette shade on what you are wearing</li><li>Hold the photo to compare with the original</li><li>Save the shades you like</li></ul>
+        <div>
+          <div class="dots" aria-hidden="true"><span style="background:#cc704c"></span><span style="background:#dda947"></span><span style="background:#186774"></span><span style="background:#883f54"></span></div>
+          <h3>Colors near your face</h3>
+          <ul><li>Put any palette shade on what you are wearing</li><li>Hold the photo to compare with the original</li><li>Save the shades you like</li></ul>
+        </div>
+        <img src="img/crop-colors.jpg" width="420" height="730" loading="lazy" alt="The Face screen with a sweater recolored to Spruce and the verdict In your palette">
       </div>
       <div class="feature">
-        <div class="dots" aria-hidden="true"><span style="background:#3d2722"></span><span style="background:#6f3926"></span><span style="background:#9d382c"></span><span style="background:#c76d52"></span></div>
-        <h3>Hair, lips and makeup</h3>
-        <ul><li>Hair colors chosen for your season</li><li>Lip colors and blush on your own face</li><li>See a new look before the salon or the makeup counter</li></ul>
+        <div>
+          <div class="dots" aria-hidden="true"><span style="background:#3d2722"></span><span style="background:#6f3926"></span><span style="background:#9d382c"></span><span style="background:#c76d52"></span></div>
+          <h3>Hair, lips and makeup</h3>
+          <ul><li>Hair colors chosen for your season</li><li>Lip colors, blush and eye shadow on your own face</li><li>Set each one from soft to bold</li><li>See a new look before the salon or the makeup counter</li></ul>
+        </div>
+        <img src="img/crop-lips.jpg" width="420" height="730" loading="lazy" alt="The Face screen with lips recolored to Wine">
       </div>
       <div class="feature">
-        <div class="dots" aria-hidden="true"><span style="background:#f8e9cc"></span><span style="background:#334c32"></span><span style="background:#c68a27"></span><span style="background:#243f4c"></span></div>
-        <h3>Outfit check</h3>
-        <ul><li>Add a full-length photo and see how what you are wearing sits in your palette</li><li>Recolor the whole outfit, or the top and bottom separately</li><li>See which shades go with each piece</li></ul>
+        <div>
+          <div class="dots" aria-hidden="true"><span style="background:#f8e9cc"></span><span style="background:#334c32"></span><span style="background:#c68a27"></span><span style="background:#243f4c"></span></div>
+          <h3>Outfit check</h3>
+          <ul><li>Add a full-length photo and see how what you are wearing sits in your palette</li><li>Recolor the whole outfit, or the top and bottom separately</li><li>See which shades go with each piece</li></ul>
+        </div>
+        <img src="img/crop-outfit.jpg" width="420" height="730" loading="lazy" alt="The Outfit screen with a red top and pink trousers tried on a full-length photo">
       </div>
       <div class="feature">
-        <div class="dots" aria-hidden="true"><span style="background:#af492b"></span><span style="background:#817438"></span><span style="background:#60243a"></span><span style="background:#e7996d"></span></div>
-        <h3>Shop check</h3>
-        <ul><li>Photograph a garment and tap the fabric</li><li>See how close its color is to your palette</li><li>Put that color on your outfit photo and share it with a friend</li></ul>
+        <div>
+          <div class="dots" aria-hidden="true"><span style="background:#af492b"></span><span style="background:#817438"></span><span style="background:#60243a"></span><span style="background:#e7996d"></span></div>
+          <h3>Shop check</h3>
+          <ul><li>Photograph a garment and tap the fabric</li><li>See how close its color is to your palette</li><li>Put that color on your outfit photo and share it with a friend</li></ul>
+        </div>
+        <img src="img/crop-shop.jpg" width="420" height="730" loading="lazy" alt="The Shop check screen comparing a garment's color with the nearest palette shade">
       </div>
     </div>
   </div>
@@ -392,13 +394,12 @@
 
 <script>
   (function () {
-    var garment = document.getElementById('garment'), shade = document.getElementById('shade');
-    var buttons = document.querySelectorAll('.sw');
+    var screen = document.getElementById('screen'), buttons = document.querySelectorAll('.view');
     buttons.forEach(function (b) {
       b.addEventListener('click', function () {
         buttons.forEach(function (o) { o.classList.remove('on'); o.setAttribute('aria-pressed', 'false'); });
         b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
-        garment.setAttribute('fill', b.dataset.hex); shade.textContent = b.dataset.name;
+        screen.src = 'img/screen-' + b.dataset.img + '.jpg'; screen.alt = b.dataset.alt;
       });
     });
   })();
